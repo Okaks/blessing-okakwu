@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blessing Okakwu — Data & BI Analyst</title>
+  <meta name="description" content="Business Intelligence Analyst with 4+ years in fintech and banking. SQL, Power BI, Tableau, Python. Lagos, Nigeria." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAFAF6;
+      --ink: #1a1a18;
+      --gold: #B5864A;
+      --gold-light: #f5ede0;
+      --border: #e2dfd6;
+      --muted: #888;
+      --soft: #555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 3rem;
+      height: 66px;
+      background: var(--ink);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.2rem; }
+    .nav-links a {
+      font-size: 0.72rem;
+      color: rgba(250,250,246,0.5);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-cta {
+      background: var(--gold);
+      color: #fff;
+      padding: 0.48rem 1.2rem;
+      font-size: 0.73rem;
+      letter-spacing: 0.07em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #9a6e38; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 5.5rem 3rem 5rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 4rem;
+      align-items: end;
+    }
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 4.2rem;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em { font-style: italic; color: var(--gold); }
+    .hero-desc {
+      font-size: 0.96rem;
+      color: var(--soft);
+      line-height: 1.85;
+      max-width: 480px;
+      margin-bottom: 2.2rem;
+      font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-dark {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 0.72rem 1.6rem;
+      font-size: 0.78rem;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-dark:hover { background: #333; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      padding: 0.72rem 1.6rem;
+      font-size: 0.78rem;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .hero-card {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 1.8rem;
+    }
+    .hc-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+    .hc-role { font-size: 0.72rem; color: var(--muted); margin-bottom: 1.3rem; }
+    .hc-line { height: 1px; background: var(--border); margin-bottom: 1.2rem; }
+    .hc-stats { display: flex; justify-content: space-between; margin-bottom: 1.2rem; }
+    .hc-stat .num {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.9rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hc-stat .lbl {
+      font-size: 0.65rem;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-top: 0.2rem;
+    }
+    .hc-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .hc-tag {
+      border: 1px solid var(--border);
+      font-size: 0.67rem;
+      padding: 0.22rem 0.6rem;
+      color: var(--soft);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── SECTIONS ── */
+    .section { padding: 4.5rem 3rem; border-bottom: 1px solid var(--border); }
+    .sec-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .sec-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2.4rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .sec-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 2.8rem; font-weight: 300; }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .about-body { font-size: 0.93rem; color: #444; line-height: 1.88; font-weight: 300; }
+    .about-body p { margin-bottom: 0.9rem; }
+    .about-sidebar { display: flex; flex-direction: column; }
+    .si-row {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1rem;
+    }
+    .si-row:first-child { border-top: 1px solid var(--border); }
+    .si-key { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.08em; color: #bbb; padding-top: 0.1rem; }
+    .si-val { font-size: 0.82rem; color: #333; line-height: 1.5; }
+
+    /* ── PROJECTS ── */
+    .proj-filters { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .pf {
+      padding: 0.38rem 1rem;
+      font-size: 0.72rem;
+      border: 1px solid #ddd;
+      background: transparent;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      transition: all 0.18s;
+      font-family: 'Inter', sans-serif;
+    }
+    .pf.active, .pf:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .proj-card {
+      background: var(--cream);
+      padding: 1.8rem;
+      transition: background 0.22s;
+      position: relative;
+    }
+    .proj-card:hover { background: #fff; }
+    .proj-card.hidden { display: none; }
+    .proj-cat {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      border: 1px solid #ddd;
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+    .proj-cat.ai-badge {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .proj-impact {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2.8rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.15rem;
+    }
+    .proj-impact-label {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #aaa;
+      margin-bottom: 0.9rem;
+    }
+    .proj-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .proj-desc { font-size: 0.79rem; color: #777; line-height: 1.72; margin-bottom: 1rem; font-weight: 300; }
+    .proj-footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.5rem; flex-wrap: wrap; }
+    .proj-tools { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .pt { font-size: 0.63rem; background: #eeece6; color: #666; padding: 0.18rem 0.48rem; letter-spacing: 0.03em; }
+    .proj-link {
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .proj-link:hover { border-color: var(--gold); }
+    .proj-link.coming {
+      color: #bbb;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .show-more-wrap { text-align: center; margin-top: 1.8rem; }
+    .show-more-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--soft);
+      font-size: 0.78rem;
+      padding: 0.65rem 2rem;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+    .show-more-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-item { border-bottom: 1px solid var(--border); }
+    .exp-item:first-child { border-top: 1px solid var(--border); }
+    .exp-header {
+      display: grid;
+      grid-template-columns: 20px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1.4rem 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .exp-header:hover .exp-role-title { color: var(--gold); }
+    .exp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .exp-period {
+      font-size: 0.68rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+    .exp-role-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    .exp-co { font-size: 0.77rem; color: var(--muted); margin-top: 0.15rem; }
+    .exp-toggle {
+      font-size: 1.4rem;
+      color: var(--gold);
+      font-weight: 300;
+      line-height: 1;
+      width: 28px;
+      text-align: center;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .exp-toggle.open { transform: rotate(45deg); }
+    .exp-body { max-height: 0; overflow: hidden; transition: max-height 0.42s ease; }
+    .exp-body.open { max-height: 500px; }
+    .exp-inner { padding: 0 0 1.8rem 2rem; }
+    .exp-context { font-size: 0.75rem; color: #aaa; font-style: italic; margin-bottom: 1rem; }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .exp-bullets li {
+      font-size: 0.83rem;
+      color: var(--soft);
+      line-height: 1.68;
+      padding-left: 1.3rem;
+      position: relative;
+      font-weight: 300;
+    }
+    .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 0.78rem; top: 0.05rem; }
+    .exp-bullets li strong { color: var(--ink); font-weight: 500; }
+
+    /* ── SKILLS ── */
+    .skills-wrap { border: 1px solid var(--border); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .sk-cell {
+      padding: 1.2rem 1.4rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .sk-cell:hover { background: #fff; }
+    .sk-cell:nth-child(4n) { border-right: none; }
+    .sk-cell:nth-last-child(-n+4) { border-bottom: none; }
+    .sk-name { font-size: 0.86rem; font-weight: 500; margin-bottom: 0.15rem; }
+    .sk-cat { font-size: 0.67rem; color: #aaa; letter-spacing: 0.04em; }
+
+    /* ── CONTACT ── */
+    .contact-sec {
+      padding: 4.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .ct-h {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2.6rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-top: 0.6rem;
+    }
+    .ct-h em { font-style: italic; color: var(--gold); }
+    .ct-links { display: flex; flex-direction: column; gap: 0.7rem; }
+    .ct-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.2s;
+    }
+    .ct-link:hover { border-color: var(--gold); }
+    .ct-link-lbl { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin-bottom: 0.15rem; }
+    .ct-link-val { font-size: 0.9rem; font-weight: 500; }
+    .ct-arr { color: var(--gold); font-size: 1rem; }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--ink);
+    }
+    .ft { font-size: 0.7rem; color: rgba(250,250,246,0.35); letter-spacing: 0.04em; }
+    .ft-logo { font-family: 'Playfair Display', serif; color: rgba(250,250,246,0.6); font-size: 0.95rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 3.5rem 1.5rem; gap: 2.5rem; }
+      .hero-h1 { font-size: 3rem; }
+      .hero-card { max-width: 100%; }
+      .section { padding: 3rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .proj-grid { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid .sk-cell:nth-child(2n) { border-right: none; }
+      .skills-grid .sk-cell:nth-child(4n) { border-right: 1px solid var(--border); }
+      .contact-sec { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
+      .footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .proj-grid { grid-template-columns: 1fr; }
+      .hero-h1 { font-size: 2.4rem; }
+      .sec-title { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">Blessing<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:bokakwu@gmail.com" class="nav-cta">Hire Me ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow">Business Intelligence Analyst · Lagos, Nigeria</div>
+    <h1 class="hero-h1">Data that<br>makes <em>things</em><br>happen.</h1>
+    <p class="hero-desc">4+ years in fintech and banking — turning messy datasets into sharp decisions, reliable dashboards, and measurable business impact. ACA certified. SQL fluent. Strategy-minded.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-dark">View Projects</a>
+      <!-- TO DO: Replace # with your CV link e.g. Google Drive share link -->
+      <a href="#" class="btn-ghost">Download CV</a>
+    </div>
+  </div>
+  <div>
+    <div class="hero-card">
+      <div class="hc-name">Blessing Okakwu</div>
+      <div class="hc-role">BI Analyst · Sterling Bank Nigeria · ACA (ICAN)</div>
+      <div class="hc-line"></div>
+      <div class="hc-stats">
+        <div class="hc-stat"><div class="num">4+</div><div class="lbl">Years exp.</div></div>
+        <div class="hc-stat"><div class="num">3</div><div class="lbl">Companies</div></div>
+        <div class="hc-stat"><div class="num">9+</div><div class="lbl">Projects</div></div>
+      </div>
+      <div class="hc-tags">
+        <span class="hc-tag">SQL</span>
+        <span class="hc-tag">Power BI</span>
+        <span class="hc-tag">Tableau</span>
+        <span class="hc-tag">Excel</span>
+        <span class="hc-tag">Python</span>
+        <span class="hc-tag">BigQuery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="sec-eyebrow">About</div>
+  <h2 class="sec-title">Finance brain. Data soul.</h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>I'm a Business Intelligence Analyst at Sterling Bank Nigeria, where I manage large transactional datasets, build executive dashboards, and translate complex business requirements into measurable KPIs that leadership actually acts on.</p>
+      <p>My background is unusual for a data analyst: I'm a Chartered Accountant (ACA, ICAN) with a decade of experience across finance, internal control, and operations — before going all-in on data. That financial rigour shapes every analysis I produce.</p>
+      <p>Previously at Nomba Financial Services and Babtech Computers, building churn models, credit trackers, and financial dashboards that drove real decisions. Currently pursuing an MSc in Management Information Technology.</p>
+    </div>
+    <div class="about-sidebar">
+      <div class="si-row"><span class="si-key">Location</span><span class="si-val">Lagos, Nigeria · Open to remote</span></div>
+      <div class="si-row"><span class="si-key">Current</span><span class="si-val">BI Analyst, Sterling Bank Nigeria</span></div>
+      <div class="si-row"><span class="si-key">Education</span><span class="si-val">MSc MIS (In View) · BSc Accounting, Univ. of Abuja</span></div>
+      <div class="si-row"><span class="si-key">Certified</span><span class="si-val">ACA · Google Data Analytics · McKinsey Forward</span></div>
+      <div class="si-row"><span class="si-key">Industries</span><span class="si-val">Fintech · Banking · Financial Services</span></div>
+      <div class="si-row"><span class="si-key">LinkedIn</span><span class="si-val"><a href="https://www.linkedin.com/in/blessing-okakwu/" target="_blank" style="color:var(--gold);text-decoration:none;">blessing-okakwu ↗</a></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="sec-eyebrow">Featured Work</div>
+  <h2 class="sec-title">Projects & Case Studies</h2>
+  <p class="sec-sub">A mix of live tools, analytical dashboards, and case studies across fintech, banking, and growth.</p>
+
+  <div class="proj-filters">
+    <button class="pf active" data-filter="all">All</button>
+    <button class="pf" data-filter="ai">AI-Powered</button>
+    <button class="pf" data-filter="retention">Retention</button>
+    <button class="pf" data-filter="finance">Finance</button>
+    <button class="pf" data-filter="operations">Operations</button>
+    <button class="pf" data-filter="visualization">Visualization</button>
+  </div>
+
+  <div class="proj-grid" id="projGrid">
+
+    <!-- CARD 1: AI Growth Hacker — LIVE -->
+    <div class="proj-card" data-cat="ai">
+      <div class="proj-cat ai-badge">AI-Powered</div>
+      <div class="proj-impact">AI</div>
+      <div class="proj-impact-label">Growth strategy tool</div>
+      <div class="proj-name">AI Growth Hacker</div>
+      <div class="proj-desc">An AI-powered tool that generates tailored growth strategies for businesses — combining market analysis, channel recommendations, and actionable tactics using large language models.</div>
+      <div class="proj-footer">
+        <div class="proj-tools">
+          <span class="pt">Python</span><span class="pt">LLM</span><span class="pt">Streamlit</span>
+        </div>
+        <!-- TO DO: Replace with your actual project link -->
+        <a href="YOUR_AI_GROWTH_HACKER_LINK" target="_blank" class="proj-link">View Live ↗</a>
+      </div>
+    </div>
+
+    <!-- CARD 2: AI Investment Opportunity — LIVE -->
+    <div class="proj-card" data-cat="ai">
+      <div class="proj-cat ai-badge">AI-Powered</div>
+      <div class="proj-impact">AI</div>
+      <div class="proj-impact-label">Investment analysis tool</div>
+      <div class="proj-name">AI Investment Opportunity Finder</div>
+      <div class="proj-desc">An AI-driven tool that analyses market data and company signals to surface high-potential investment opportunities — built to support faster, more informed financial decisions.</div>
+      <div class="proj-footer">
+        <div class="proj-tools">
+          <span class="pt">Python</span><span class="pt">LLM</span><span class="pt">Streamlit</span>
+        </div>
+        <!-- TO DO: Replace with your actual project link -->
+        <a href="YOUR_AI_INVESTMENT_LINK" target="_blank" class="proj-link">View Live ↗</a>
+      </div>
+    </div>
+
+    <!-- CARD 3: Funnel Analyzer — LIVE -->
+    <div class="proj-card" data-cat="ai operations">
+      <div class="proj-cat ai-badge">AI-Powered</div>
+      <div class="proj-impact">AI</div>
+      <div class="proj-impact-label">Conversion funnel tool</div>
+      <div class="proj-name">Funnel Analyzer</div>
+      <div class="proj-desc">An interactive funnel analysis tool that helps product and growth teams identify drop-off points, quantify conversion losses, and prioritise optimisation opportunities across user journeys.</div>
+      <div class="proj-footer">
+        <div class="proj-tools">
+          <span class="pt">Python</span><span class="pt">LLM</span><span class="pt">Analytics</span>
+        </div>
+        <!-- TO DO: Replace with your actual project link -->
+        <a href="YOUR_FUNNEL_ANALYZER_LINK" target="_blank" class="proj-link">View Live ↗</a>
+      </div>
+    </div>
+
+    <!-- CARD 4: Agent RFM Churn Model -->
+    <div class="proj-card" data-cat="retention">
+      <div class="proj-cat">Retention Analytics</div>
+      <div class="proj-impact">5%</div>
+      <div class="proj-impact-label">Churned agents recovered</div>
+      <div class="proj-name">Agent RFM Churn Model</div>
+      <div class="proj-desc">Segmented a fintech agent network using Recency-Frequency-Monetary analysis to identify at-risk and churned cohorts, and designed a targeted win-back strategy that recovered 5% of inactive agents.</div>
+      <div class="proj-footer">
+        <div class="proj-tools">
+          <span class="pt">SQL</span><span class="pt">BigQuery</span><span class="pt">Tableau</span>
+        </div>
+        <!-- TO DO: Add your dashboard link when ready -->
+        <a href="#" class="proj-link coming">Link coming soon</a>
+      </div>
+    </div>
+
+    <!-- CARD 5: Digital Onboarding Optimisation -->
+    <div class="proj-card" data-cat="operations">
+      <div class="proj-cat">Operations</div>
+      <div class="proj-impact">61%</div>
+      <div class="proj-impact-label">Onboarding improvement</div>
+      <div class="proj-name">Digital Onboarding Optimisation</div>
+      <div class="proj-desc">Mapped the end-to-end digital product onboarding journey for a commercial bank, identified key friction points through process analysis and data, and drove a 61% improvement in completion rates.</div>
+      <div class="proj-footer">
+        <div class="proj-tools">
+          <span class="pt">SQL</span><span class="pt">Power BI</span><span class="pt">BPMN</span>
+        </div>
+        <!-- TO DO: Add your dashboard link when ready -->
+        <a href="#" class="proj-link coming">Link coming soon</a>
+      </div>
+    </div>
+
+    <!-- CARD 6: Expense Tracker Dashboard -->
+    <div class="proj-card" data-cat="finance">
+      <div class="proj-cat">Finance</div>
+      <div class="proj-impact">15%</div>
+      <div class="proj-impact-label">Cost reduction</div>
+      <div class="proj-name">Departmental Expense Tracker</div>
+      <div class="proj-desc">Built an interactive dashboard tracking expenses across all departments in a fintech organisation, giving leadership real-time visibility into cost drivers and contributing to a 15% reduction in company spend.</div>
+      <div class="proj-footer">
+        <div class="proj-tools">
+          <span class="pt">Tableau</span><span class="pt">SQL</span><span class="pt">Excel</span>
+        </div>
+        <!-- TO DO: Add your dashboard link when ready -->
+        <a href="#" class="proj-link coming">Link coming soon</a>
+      </div>
+    </div>
+
+    <!-- HIDDEN CARDS — revealed on "Show More" -->
+
+    <!-- CARD 7: Netflix -->
+    <div class="proj-card hidden" data-cat="visualization">
+      <div class="proj-cat">Visualization</div>
+      <div class="proj-impact">↗</div>
+      <div class="proj-impact-label">Content & trend analysis</div>
+      <div class="proj-name">Netflix Content Analysis</div>
+      <div class="proj-desc">An exploratory analysis of Netflix's content library — uncovering trends in genre, region, release patterns, and content growth strategy through interactive visualisations.</div>
+      <div class="proj-footer">
+        <div class="proj-tools">
+          <span class="pt">SQL</span><span class="pt">Tableau</span><span class="pt">Python</span>
+        </div>
+        <!-- TO DO: Add your dashboard link when ready -->
+        <a href="#" class="proj-link coming">Link coming soon</a>
+      </div>
+    </div>
+
+    <!-- CARD 8: Unicorn Companies -->
+    <div class="proj-card hidden" data-cat="visualization finance">
+      <div class="proj-cat">Business Analysis</div>
+      <div class="proj-impact">↗</div>
+      <div class="proj-impact-label">Global startup intelligence</div>
+      <div class="proj-name">Unicorn Companies Dashboard</div>
+      <div class="proj-desc">Analysis of global unicorn startups — exploring valuation trends, sector distribution, geographic concentration, and the investment landscape for billion-dollar private companies.</div>
+      <div class="proj-footer">
+        <div class="proj-tools">
+          <span class="pt">SQL</span><span class="pt">Power BI</span><span class="pt">Excel</span>
+        </div>
+        <!-- TO DO: Add your dashboard link when ready -->
+        <a href="#" class="proj-link coming">Link coming soon</a>
+      </div>
+    </div>
+
+    <!-- CARD 9: Churn Analysis -->
+    <div class="proj-card hidden" data-cat="retention">
+      <div class="proj-cat">Retention Analytics</div>
+      <div class="proj-impact">↗</div>
+      <div class="proj-impact-label">Customer churn prediction</div>
+      <div class="proj-name">Churn Analysis Dashboard</div>
+      <div class="proj-desc">End-to-end churn analysis identifying key behavioural signals that predict customer drop-off, enabling proactive retention campaigns and reducing voluntary churn.</div>
+      <div class="proj-footer">
+        <div class="proj-tools">
+          <span class="pt">SQL</span><span class="pt">Python</span><span class="pt">Tableau</span>
+        </div>
+        <!-- TO DO: Add your dashboard link when ready -->
+        <a href="#" class="proj-link coming">Link coming soon</a>
+      </div>
+    </div>
+
+  </div><!-- end proj-grid -->
+
+  <div class="show-more-wrap">
+    <button class="show-more-btn" id="showMoreBtn">Show More Projects ↓</button>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="sec-eyebrow">Career History</div>
+  <h2 class="sec-title">Work Experience</h2>
+  <p class="sec-sub">Click each role to expand details.</p>
+
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-period">Jul 2023 — Present</div>
+          <div class="exp-role-title">Business Intelligence Analyst</div>
+          <div class="exp-co">Sterling Bank Nigeria · Lagos, Nigeria</div>
+        </div>
+        <div class="exp-toggle">+</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-inner">
+          <div class="exp-context">Leading commercial bank · digital banking division · 5M+ customers</div>
+          <ul class="exp-bullets">
+            <li>Developed KPI dashboards improving leadership visibility into product and customer metrics by <strong>15%</strong></li>
+            <li>Drove a <strong>61% improvement</strong> in digital onboarding by mapping workflows and identifying friction points</li>
+            <li>Automated recurring performance reports, reducing report generation time by <strong>50%</strong></li>
+            <li>Improved corporate data quality by <strong>25%</strong> through cross-functional validation processes</li>
+            <li>Contributed to process improvement initiatives increasing operational efficiency by <strong>12%</strong></li>
+            <li>Act as liaison between technical and non-technical teams on data and reporting issues</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-period">Nov 2021 — Jul 2023</div>
+          <div class="exp-role-title">Data & Financial Analyst</div>
+          <div class="exp-co">Nomba Financial Services Limited · Lagos, Nigeria</div>
+        </div>
+        <div class="exp-toggle">+</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-inner">
+          <div class="exp-context">Fintech company · payments and financial products</div>
+          <ul class="exp-bullets">
+            <li>RFM cohort segmentation recovering <strong>5% of churned agents</strong> via targeted win-back strategy</li>
+            <li>Built multi-BU Tableau dashboards tracking financial performance, reducing costs by <strong>15%</strong></li>
+            <li>Improved credit performance monitoring and governance visibility by <strong>20%</strong></li>
+            <li>Retrieved and prepared revenue and cost data from BigQuery for monthly financial reporting on Xero</li>
+            <li>Led SQL training and onboarding sessions for the Finance team</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-period">Jun 2020 — Nov 2021</div>
+          <div class="exp-role-title">Data Analyst</div>
+          <div class="exp-co">Babtech Computers · Part-time</div>
+        </div>
+        <div class="exp-toggle">+</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-inner">
+          <div class="exp-context">Technology company · analytics and business reporting</div>
+          <ul class="exp-bullets">
+            <li>Built and automated <strong>20+ monthly reports</strong> supporting business decision-making</li>
+            <li>Improved data reliability by <strong>15%</strong> through governance and quality initiatives</li>
+            <li>Analysed marketing performance metrics contributing to a <strong>25% improvement</strong> in campaign effectiveness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-period">Aug 2020 — Mar 2021</div>
+          <div class="exp-role-title">Financial Consultant</div>
+          <div class="exp-co">British Council (ACT Program)</div>
+        </div>
+        <div class="exp-toggle">+</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-inner">
+          <div class="exp-context">Capacity-building programme · six civil society organisations across Nigeria</div>
+          <ul class="exp-bullets">
+            <li>Strengthened financial capacity of <strong>6 civil society organisations</strong>, all awarded British Council contracts post-programme</li>
+            <li>Set up risk management, internal control systems, and financial reporting processes from scratch</li>
+            <li>Coached organisations in tax filing, budget monitoring, and financial compliance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div class="exp-dot"></div>
+        <div>
+          <div class="exp-period">Apr 2016 — Sep 2020</div>
+          <div class="exp-role-title">Accountant</div>
+          <div class="exp-co">FilmHouse Cinemas · Kano, Nigeria</div>
+        </div>
+        <div class="exp-toggle">+</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-inner">
+          <div class="exp-context">Cinema and entertainment · financial management</div>
+          <ul class="exp-bullets">
+            <li>Prepared budget forecasts and operational plans, reducing operating costs by <strong>15%</strong></li>
+            <li>Identified and resolved sales discrepancies; implemented controls reducing inventory shortages by <strong>5%</strong></li>
+            <li>Led periodic internal audit and risk analysis, reporting directly to management</li>
+            <li>Compiled and remitted tax obligations to appropriate regulatory authorities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="sec-eyebrow">Toolkit</div>
+  <h2 class="sec-title">Skills & Tools</h2>
+  <div class="skills-wrap">
+    <div class="skills-grid">
+      <div class="sk-cell"><div class="sk-name">SQL</div><div class="sk-cat">Data Querying</div></div>
+      <div class="sk-cell"><div class="sk-name">Power BI</div><div class="sk-cat">Visualization</div></div>
+      <div class="sk-cell"><div class="sk-name">Tableau</div><div class="sk-cat">Visualization</div></div>
+      <div class="sk-cell"><div class="sk-name">Excel</div><div class="sk-cat">Analysis & Reporting</div></div>
+      <div class="sk-cell"><div class="sk-name">Python</div><div class="sk-cat">Automation & Analysis</div></div>
+      <div class="sk-cell"><div class="sk-name">BigQuery</div><div class="sk-cat">Cloud Data</div></div>
+      <div class="sk-cell"><div class="sk-name">Metabase</div><div class="sk-cat">BI Platform</div></div>
+      <div class="sk-cell"><div class="sk-name">Jira / Agile</div><div class="sk-cat">Project Management</div></div>
+      <div class="sk-cell"><div class="sk-name">Business Analysis</div><div class="sk-cat">Strategy & Requirements</div></div>
+      <div class="sk-cell"><div class="sk-name">Process Mapping</div><div class="sk-cat">BPMN · Workflow Design</div></div>
+      <div class="sk-cell"><div class="sk-name">Financial Analysis</div><div class="sk-cat">Forecasting · Reporting</div></div>
+      <div class="sk-cell"><div class="sk-name">Stakeholder Mgmt</div><div class="sk-cat">Communication · Alignment</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div>
+    <div class="sec-eyebrow">Contact</div>
+    <h2 class="ct-h">Let's build<br>something <em>real.</em></h2>
+  </div>
+  <div class="ct-links">
+    <a href="https://www.linkedin.com/in/blessing-okakwu/" target="_blank" class="ct-link">
+      <div><div class="ct-link-lbl">LinkedIn</div><div class="ct-link-val">blessing-okakwu</div></div>
+      <span class="ct-arr">↗</span>
+    </a>
+    <a href="mailto:bokakwu@gmail.com" class="ct-link">
+      <div><div class="ct-link-lbl">Email</div><div class="ct-link-val">bokakwu@gmail.com</div></div>
+      <span class="ct-arr">↗</span>
+    </a>
+    <a href="tel:+2348062095850" class="ct-link">
+      <div><div class="ct-link-lbl">Phone</div><div class="ct-link-val">+234 806 209 5850</div></div>
+      <span class="ct-arr">↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span class="ft-logo">Blessing.</span>
+  <span class="ft">© 2025 Blessing Okakwu · Data & BI Analyst · Lagos, Nigeria</span>
+</footer>
+
+<script>
+  function toggleExp(header) {
+    const toggle = header.querySelector('.exp-toggle');
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    document.querySelectorAll('.exp-body.open').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.exp-toggle.open').forEach(t => { t.classList.remove('open'); t.textContent = '+'; });
+    if (!isOpen) { body.classList.add('open'); toggle.classList.add('open'); toggle.textContent = '−'; }
+  }
+
+  // Filter buttons
+  document.querySelectorAll('.pf').forEach(btn => {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.pf').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      const allCards = document.querySelectorAll('.proj-card');
+      const hiddenCards = document.querySelectorAll('.proj-card.hidden');
+      // Show all first if filtering
+      hiddenCards.forEach(c => { if (filter !== 'all') c.style.display = 'block'; });
+      allCards.forEach(card => {
+        const cats = card.dataset.cat || '';
+        if (filter === 'all') {
+          card.style.display = '';
+          if (card.classList.contains('hidden')) card.style.display = 'none';
+        } else {
+          card.style.display = cats.includes(filter) ? 'block' : 'none';
+        }
+      });
+    });
+  });
+
+  // Show more
+  const showMoreBtn = document.getElementById('showMoreBtn');
+  let expanded = false;
+  showMoreBtn.addEventListener('click', function () {
+    expanded = !expanded;
+    document.querySelectorAll('.proj-card.hidden').forEach(c => {
+      c.style.display = expanded ? 'block' : '';
+    });
+    this.textContent = expanded ? 'Show Fewer Projects ↑' : 'Show More Projects ↓';
+  });
+</script>
+</body>
+</html>
